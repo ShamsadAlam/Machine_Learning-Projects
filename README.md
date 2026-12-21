@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Python
 
 **pycache**/
@@ -14,3 +15,6 @@ _.pickle
 # Environment variables
 
 .env
+=======
+# Machine_Learning-Projects
+>>>>>>> 317277dbb6fe8d0c83088de1ca636078f34cc7f0
