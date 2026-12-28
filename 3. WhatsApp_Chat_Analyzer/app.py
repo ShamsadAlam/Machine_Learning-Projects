@@ -61,6 +61,7 @@ if uploaded_file is not None:
                 st.dataframe(new_df)
 
         # Word Cloud
+        st.title("Word Cloud")
         df_wc = helper.create_word_cloud(selected_user, df)
         fig, ax = plt.subplots()
         ax.imshow(df_wc)
