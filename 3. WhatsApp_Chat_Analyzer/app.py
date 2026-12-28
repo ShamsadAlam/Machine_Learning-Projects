@@ -1,5 +1,7 @@
 import streamlit as st
 import preprocessor, helper
+import matplotlib.pyplot as plt
+from wordcloud import WordCloud
 
 st.sidebar.title("WhatsApp Chat Analyzer")
 
@@ -20,6 +22,7 @@ if uploaded_file is not None:
 
     if st.sidebar.button("Show Analysis"):
 
+        # Stats Area
         num_msg, words, num_media_msg, links = helper.fetch_stats(selected_user, df)
         col1, col2, col3, col4 = st.columns(4)
 
@@ -38,3 +41,28 @@ if uploaded_file is not None:
         with col4:
             st.header("Link Shared")
             st.title(links)
+
+        # Finding the busiest users in te group (Group Level)
+
+        if selected_user == 'Overall':
+            st.title("Most Busy Users")
+            x, new_df = helper.most_busy_users(df)
+            fig, ax = plt.subplots()
+            
+            col1, col2 = st.columns(2)
+
+            with col1:
+                ax.bar(x.index, x.values, color='red')
+                plt.xticks(rotation='vertical')
+                plt.show()
+                st.pyplot(fig)
+            
+            with col2:
+                st.dataframe(new_df)
+
+        # Word Cloud
+        df_wc = helper.create_word_cloud(selected_user, df)
+        fig, ax = plt.subplots()
+        ax.imshow(df_wc)
+        st.pyplot(fig)
+
