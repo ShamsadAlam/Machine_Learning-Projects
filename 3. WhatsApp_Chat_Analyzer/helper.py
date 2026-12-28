@@ -1,4 +1,6 @@
+import pandas as pd
 from urlextract import URLExtract
+from collections import Counter
 from wordcloud import WordCloud
 extractor = URLExtract()
 
@@ -32,6 +34,7 @@ def fetch_stats(selected_user, df):
     return num_msg, len(words), num_media_msg, len(links)
 
 def most_busy_users(df):
+    df = df[df['user'] != 'group_notification']
     x = df['user'].value_counts().head()    # top 5 most busiest users
     # precentage of messages done by each person in the group
     df = round((df['user'].value_counts()/ df.shape[0])*100,2).reset_index().rename(columns={'user':'name','count':'percent'})
@@ -39,9 +42,62 @@ def most_busy_users(df):
     return x, df
 
 def create_word_cloud(selected_user, df):
+    f = open('stop_hinglish.txt', 'r')
+    stop_words = f.read()
+
     if selected_user != 'Overall':
         df = df[df['user'] == selected_user]
-    wc = WordCloud(width=500, height=500, min_font_size=12, background_color='white')
-    df_wc = wc.generate(df['message'].str.cat(sep=" "))
 
+    # 1. Remove group notifications
+    temp = df[df['user'] != 'group_notification']
+
+    # 2. Remove media messages from DataFrame
+    media_pattern = r'<(image|video|audio|sticker|GIF|document|album message)'
+    media_messages = temp['message'].str.contains(
+        media_pattern,
+        case=False,
+        na=False
+    )
+    temp = temp[~media_messages]
+
+    def remove_stop_words(message):
+        y = []
+        for word in message.lower().split():
+            if word not in stop_words:
+                y.append(word)
+        return " ".join(y)
+
+    wc = WordCloud(width=500,height=500,min_font_size=10,background_color='white')
+    temp['message'] = temp['message'].apply(remove_stop_words)
+    df_wc = wc.generate(temp['message'].str.cat(sep=" "))
     return df_wc
+
+def most_common_words(selected_user, df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+
+    # 1. Remove group notifications
+    temp_df = df[df['user'] != 'group_notification']
+
+    # 2. Remove media messages from DataFrame
+    media_pattern = r'<(image|video|audio|sticker|GIF|document|album message)'
+    media_messages = temp_df['message'].str.contains(
+        media_pattern,
+        case=False,
+        na=False
+    )
+    temp_df = temp_df[~media_messages]
+
+    # 3. removing stopwords from the dataframe in Hinglish Language
+    f = open('stop_hinglish.txt', 'r')
+    stop_words = f.read()
+
+    words = []
+    for msg in temp_df['message']:
+        for word in msg.lower().split():
+            if word not in stop_words:
+                words.append(word)
+
+    # storing 20 most common words
+    most_common_df = pd.DataFrame(Counter(words).most_common(20))
+    return most_common_df
