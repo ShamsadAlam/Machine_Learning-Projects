@@ -42,13 +42,23 @@ if uploaded_file is not None:
             st.header("Link Shared")
             st.title(links)
 
-        # TimeLine
-        st.title("Monthly Timeline")
-        timeline = helper.monthly_timeline(selected_user, df)
-        fig, ax = plt.subplots()
-        ax.plot(timeline['time'], timeline['message'], color='red')
-        plt.xticks(rotation='vertical')
-        st.pyplot(fig)
+        # Monthly TimeLine
+        col1, col2 = st.columns(2)
+        with col1:
+            st.title("Monthly Timeline")
+            monthly_timeline = helper.monthly_timeline(selected_user, df)
+            fig, ax = plt.subplots()
+            ax.plot( monthly_timeline['time'],  monthly_timeline['message'], color='red')
+            plt.xticks(rotation='vertical')
+            st.pyplot(fig)
+
+        with col2:
+            st.title("Daily Timeline")
+            daily_timeline = helper.daily_timeline(selected_user, df)
+            fig, ax = plt.subplots()
+            ax.plot(daily_timeline['true_date'], daily_timeline['message'], color='red')
+            plt.xticks(rotation='vertical')
+            st.pyplot(fig)
 
         # Finding the busiest users in te group (Group Level)
         if selected_user == 'Overall':
