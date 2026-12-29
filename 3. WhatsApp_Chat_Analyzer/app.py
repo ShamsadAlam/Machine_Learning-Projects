@@ -11,7 +11,7 @@ if uploaded_file is not None:
     data = bytes_data.decode("utf-8")
     # st.text(data)
     df = preprocessor.preprocess(data)
-    st.dataframe(df)
+    # st.dataframe(df)
 
     #fetch unique users
     users_list = df['user'].unique().tolist()
@@ -23,9 +23,9 @@ if uploaded_file is not None:
     if st.sidebar.button("Show Analysis"):
 
         # Stats Area
+        st.title("Top Statistics")
         num_msg, words, num_media_msg, links = helper.fetch_stats(selected_user, df)
         col1, col2, col3, col4 = st.columns(4)
-
         with col1:
             st.header("Total Messages")
             st.title(num_msg)
@@ -42,8 +42,15 @@ if uploaded_file is not None:
             st.header("Link Shared")
             st.title(links)
 
-        # Finding the busiest users in te group (Group Level)
+        # TimeLine
+        st.title("Monthly Timeline")
+        timeline = helper.monthly_timeline(selected_user, df)
+        fig, ax = plt.subplots()
+        ax.plot(timeline['time'], timeline['message'], color='red')
+        plt.xticks(rotation='vertical')
+        st.pyplot(fig)
 
+        # Finding the busiest users in te group (Group Level)
         if selected_user == 'Overall':
             st.title("Most Busy Users")
             x, new_df = helper.most_busy_users(df)
@@ -78,6 +85,16 @@ if uploaded_file is not None:
 
         # Emoji Analysis
         emoji_df = helper.emoji_used(selected_user, df)
-        st.dataframe(emoji_df)
+        st.title("Emoji Analysis")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.dataframe(emoji_df)
+
+        with col2:
+            fig, ax = plt.subplots()
+            ax.pie(emoji_df[1].head(),labels=emoji_df[0].head(),autopct="%0.2f")
+            st.pyplot(fig)
 
 

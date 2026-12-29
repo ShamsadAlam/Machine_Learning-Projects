@@ -53,6 +53,7 @@ def preprocess(data):
 
     # 5. Adding columns of month, day, hour, minute
     df['year'] = df['date'].dt.year
+    df['month_num'] = df['date'].dt.month
     df['month'] = df['date'].dt.month_name()
     df['day_name'] = df['date'].dt.day
     df['hour'] = df['date'].dt.hour
