@@ -67,13 +67,17 @@ if uploaded_file is not None:
         ax.imshow(df_wc)
         st.pyplot(fig)
 
-    # Most Common Words
-    st.title("Most common words")
-    most_common_df = helper.most_common_words(selected_user, df)
-    
-    fig, ax = plt.subplots()
-    ax.barh(most_common_df[0], most_common_df[1])
-    # plt.xticks(rotation='vertical')
-    st.pyplot(fig)
+        # Most Common Words
+        st.title("Most common words")
+        most_common_df = helper.most_common_words(selected_user, df)
+        
+        fig, ax = plt.subplots()
+        ax.barh(most_common_df[0], most_common_df[1])
+        # plt.xticks(rotation='vertical')
+        st.pyplot(fig)
+
+        # Emoji Analysis
+        emoji_df = helper.emoji_used(selected_user, df)
+        st.dataframe(emoji_df)
 
 

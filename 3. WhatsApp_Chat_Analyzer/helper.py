@@ -1,4 +1,5 @@
 import pandas as pd
+import emoji
 from urlextract import URLExtract
 from collections import Counter
 from wordcloud import WordCloud
@@ -101,3 +102,13 @@ def most_common_words(selected_user, df):
     # storing 20 most common words
     most_common_df = pd.DataFrame(Counter(words).most_common(20))
     return most_common_df
+
+def emoji_used(selected_user, df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+    emojis = []
+    for msg in df['message']:
+        emojis.extend([c for c in msg if c in emoji.EMOJI_DATA])
+
+    emoji_df = pd.DataFrame(Counter(emojis).most_common(len(Counter(emojis))))
+    return emoji_df
