@@ -1,0 +1,42 @@
+
+name: Deploy WhatsApp Chat Analyzer to Azure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '3. WhatsApp_Chat_Analyzer/**'
+      - '.github/workflows/azure-deploy.yml'
+
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: whatsapp-chat-analyzer-shamsad
+  PROJECT_PATH: '3. WhatsApp_Chat_Analyzer'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        working-directory: 3. WhatsApp_Chat_Analyzer
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Deploy to Azure
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: '3. WhatsApp_Chat_Analyzer'
