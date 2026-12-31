@@ -47,3 +47,9 @@ def fetch_medal_tally(df, year, country):
     x['total'] = x['Gold'] + x['Silver'] + x['Bronze']
 
     return x
+
+def data_over_time(df, column):
+    nations_over_time = df.drop_duplicates(subset=['Year', column, 'Season'])['Year'].value_counts().reset_index().sort_values('Year')
+    nations_over_time.rename(columns={'Year': 'Edition', 'count': column}, inplace=True)
+    nations_over_time = nations_over_time.sort_values('Edition')
+    return nations_over_time
