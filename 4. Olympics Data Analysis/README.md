@@ -40,10 +40,6 @@ Users can explore medal tallies by year and country, examine participation trend
 
 ## 🖥️ Dashboard Screenshots
 
-### Project folder structure
-
-![Project folder structure](Images/folder_structure.png)
-
 ### Medal tally
 
 ![Medal tally dashboard](Images/image1.png)
