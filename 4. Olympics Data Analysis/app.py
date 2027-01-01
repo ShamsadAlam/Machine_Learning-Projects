@@ -2,14 +2,15 @@
 import streamlit as st
 import preprocessor
 import helper
+
 import plotly.express as px
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+# =====================================================
+# 1. PAGE CONFIGURATION
+# =====================================================
 
 st.set_page_config(
     page_title="Olympics Analysis Dashboard",
@@ -19,54 +20,42 @@ st.set_page_config(
 )
 
 
-# --------------------------------------------------
-# CUSTOM CSS
-# --------------------------------------------------
+# =====================================================
+# 2. CUSTOM CSS
+# =====================================================
 
 st.markdown("""
 <style>
 
-    .block-container {
-        padding-top: 1.5rem;
-        padding-bottom: 2rem;
-        padding-left: 2rem;
-        padding-right: 2rem;
-        max-width: 100%;
-    }
+.block-container {
+    max-width: 100%;
+    padding: 1.5rem 2rem 2rem 2rem;
+}
 
-    [data-testid="stSidebar"] {
-        min-width: 250px;
-        max-width: 250px;
-    }
+[data-testid="stSidebar"] {
+    min-width: 250px;
+}
 
-    h1 {
-        font-weight: 700;
-    }
-
-    h2, h3 {
-        font-weight: 600;
-    }
-
-    [data-testid="stMetric"] {
-        background-color: rgba(128, 128, 128, 0.08);
-        padding: 15px;
-        border-radius: 10px;
-    }
+[data-testid="stMetric"] {
+    padding: 15px;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.08);
+}
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# DATA PREPROCESSING
-# --------------------------------------------------
+# =====================================================
+# 3. LOAD DATA
+# =====================================================
 
 df = preprocessor.preprocess()
 
 
-# --------------------------------------------------
-# SIDEBAR NAVIGATION
-# --------------------------------------------------
+# =====================================================
+# 4. SIDEBAR NAVIGATION
+# =====================================================
 
 st.sidebar.title("🏅 Olympics Analysis")
 
@@ -81,15 +70,15 @@ user_menu = st.sidebar.radio(
 )
 
 
-# ==================================================
-# 1. MEDAL TALLY
-# ==================================================
+# =====================================================
+# 5. MEDAL TALLY
+# =====================================================
 
 if user_menu == "Medal Tally":
 
     st.sidebar.header("Medal Tally Filters")
 
-    years, country = helper.country_year_list(df)
+    years, countries = helper.country_year_list(df)
 
     selected_year = st.sidebar.selectbox(
         "Select Year",
@@ -98,7 +87,7 @@ if user_menu == "Medal Tally":
 
     selected_country = st.sidebar.selectbox(
         "Select Country",
-        country
+        countries
     )
 
     medal_tally = helper.fetch_medal_tally(
@@ -107,12 +96,12 @@ if user_menu == "Medal Tally":
         selected_country
     )
 
-    # Dynamic title
+    # Dynamic heading
     if selected_country == "Overall" and selected_year == "Overall":
         st.title("Overall Medal Tally")
 
     elif selected_country == "Overall":
-        st.title(f"Medal Tally in {selected_year} Olympics")
+        st.title(f"Medal Tally - {selected_year} Olympics")
 
     elif selected_year == "Overall":
         st.title(f"{selected_country} - Overall Performance")
@@ -129,68 +118,57 @@ if user_menu == "Medal Tally":
     )
 
 
-# ==================================================
-# 2. OVERALL ANALYSIS
-# ==================================================
+# =====================================================
+# 6. OVERALL ANALYSIS
+# =====================================================
 
 elif user_menu == "Overall Analysis":
 
     st.title("Olympics - Overall Analysis")
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # TOP STATISTICS
-    # ----------------------------------------------
-
-    editions = df["Year"].nunique() - 1
-    cities = df["City"].nunique()
-    sports = df["Sport"].nunique()
-    events = df["Event"].nunique()
-    athletes = df["Name"].nunique()
-    nations = df["region"].nunique()
+    # -----------------------------------------------
 
     st.subheader("Top Statistics")
 
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("Editions", editions)
-
-    with col2:
-        st.metric("Host Cities", cities)
-
-    with col3:
-        st.metric("Sports", sports)
+    editions = df['Year'].nunique() - 1
+    cities = df['City'].nunique()
+    sports = df['Sport'].nunique()
+    events = df['Event'].nunique()
+    athletes = df['Name'].nunique()
+    nations = df['region'].nunique()
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.metric("Events", events)
+    col1.metric("Olympic Editions", editions)
+    col2.metric("Host Cities", cities)
+    col3.metric("Sports", sports)
 
-    with col2:
-        st.metric("Nations", nations)
+    col1, col2, col3 = st.columns(3)
 
-    with col3:
-        st.metric("Athletes", athletes)
+    col1.metric("Events", events)
+    col2.metric("Nations", nations)
+    col3.metric("Athletes", athletes)
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # PARTICIPATING NATIONS OVER TIME
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Participating Nations Over the Years")
 
-    nations_over_time = helper.data_over_time(df, "region")
+    nations_over_time = helper.data_over_time(
+        df, 'region'
+    )
 
     fig = px.line(
         nations_over_time,
-        x="Edition",
-        y="region",
+        x='Edition',
+        y='region',
         markers=True,
-        labels={
-            "Edition": "Olympic Edition",
-            "region": "Number of Nations"
-        }
+        title="Number of Participating Nations"
     )
 
     st.plotly_chart(
@@ -200,23 +178,22 @@ elif user_menu == "Overall Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # EVENTS OVER TIME
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Events Over the Years")
 
-    events_over_time = helper.data_over_time(df, "Event")
+    events_over_time = helper.data_over_time(
+        df, 'Event'
+    )
 
     fig = px.line(
         events_over_time,
-        x="Edition",
-        y="Event",
+        x='Edition',
+        y='Event',
         markers=True,
-        labels={
-            "Edition": "Olympic Edition",
-            "Event": "Number of Events"
-        }
+        title="Number of Events"
     )
 
     st.plotly_chart(
@@ -226,23 +203,22 @@ elif user_menu == "Overall Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # ATHLETES OVER TIME
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Athletes Over the Years")
 
-    athlete_over_time = helper.data_over_time(df, "Name")
+    athlete_over_time = helper.data_over_time(
+        df, 'Name'
+    )
 
     fig = px.line(
         athlete_over_time,
-        x="Edition",
-        y="Name",
+        x='Edition',
+        y='Name',
         markers=True,
-        labels={
-            "Edition": "Olympic Edition",
-            "Name": "Number of Athletes"
-        }
+        title="Number of Participating Athletes"
     )
 
     st.plotly_chart(
@@ -252,21 +228,21 @@ elif user_menu == "Overall Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # EVENTS HEATMAP
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Number of Events Over Time (Every Sport)")
 
-    x = df.drop_duplicates(
-        subset=["Year", "Event", "Sport", "Season"]
+    heatmap_df = df.drop_duplicates(
+        subset=['Year', 'Event', 'Sport', 'Season']
     )
 
-    pivot_table = x.pivot_table(
-        index="Sport",
-        columns="Year",
-        values="Event",
-        aggfunc="count"
+    pivot_table = heatmap_df.pivot_table(
+        index='Sport',
+        columns='Year',
+        values='Event',
+        aggfunc='count'
     ).fillna(0).astype(int)
 
     fig, ax = plt.subplots(figsize=(22, 12))
@@ -274,8 +250,8 @@ elif user_menu == "Overall Analysis":
     sns.heatmap(
         pivot_table,
         annot=True,
-        fmt="d",
-        cmap="YlGnBu",
+        fmt='d',
+        cmap='YlGnBu',
         linewidths=0.3,
         ax=ax
     )
@@ -285,7 +261,6 @@ elif user_menu == "Overall Analysis":
     ax.set_title("Events Distribution Across Sports and Years")
 
     plt.xticks(rotation=45)
-    plt.yticks(rotation=0)
     plt.tight_layout()
 
     st.pyplot(
@@ -297,120 +272,26 @@ elif user_menu == "Overall Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # MOST SUCCESSFUL ATHLETES
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Most Successful Athletes")
 
-    sport_list = df["Sport"].dropna().unique().tolist()
-    sport_list.sort()
-    sport_list.insert(0, "Overall")
+    sport_list = sorted(
+        df['Sport'].dropna().unique().tolist()
+    )
+
+    sport_list.insert(0, 'Overall')
 
     selected_sport = st.selectbox(
         "Select a Sport",
         sport_list
     )
 
-    x = helper.Most_Successful(
+    successful_athletes = helper.Most_Successful(
         df,
         selected_sport
-    )
-
-    st.dataframe(
-        x,
-        use_container_width=True,
-        hide_index=True
-    )
-
-
-# ==================================================
-# 3. COUNTRY WISE ANALYSIS
-# ==================================================
-
-elif user_menu == "Country wise Analysis":
-
-    st.title("Country Wise Analysis")
-
-    country_list = (
-        df["region"].dropna().unique().tolist()
-    )
-
-    country_list.sort()
-
-    selected_country = st.selectbox(
-        "Select a Country",
-        country_list
-    )
-
-    country_df = df[df["region"] == selected_country]
-
-    # Country participation over time
-    st.subheader(
-        f"{selected_country} - Performance Over the Years"
-    )
-
-    country_medal = helper.data_over_time(
-        country_df,
-        "Medal"
-    )
-
-    # Medal tally over time
-    medal_df = country_df.dropna(subset=["Medal"])
-
-    medal_df = medal_df.drop_duplicates(
-        subset=[
-            "Team", "NOC", "Games", "Year",
-            "Season", "City", "Sport", "Event", "Medal"
-        ]
-    )
-
-    medal_over_time = medal_df.groupby(
-        ["Year", "Medal"]
-    ).size().reset_index(name="Count")
-
-    fig = px.line(
-        medal_over_time,
-        x="Year",
-        y="Count",
-        color="Medal",
-        markers=True,
-        title=f"{selected_country} - Medal Progression"
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.divider()
-
-    # Sports participation
-    st.subheader("Sports Participation")
-
-    sports_df = country_df.drop_duplicates(
-        subset=["Year", "Sport"]
-    )
-
-    fig = px.histogram(
-        sports_df,
-        x="Sport",
-        title=f"Sports Participation - {selected_country}"
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.divider()
-
-    # Successful athletes
-    st.subheader("Most Successful Athletes")
-
-    successful_athletes = helper.Most_Successful(
-        country_df,
-        "Overall"
     )
 
     st.dataframe(
@@ -420,29 +301,145 @@ elif user_menu == "Country wise Analysis":
     )
 
 
-# ==================================================
-# 4. ATHLETE WISE ANALYSIS
-# ==================================================
+# =====================================================
+# 7. COUNTRY-WISE ANALYSIS
+# =====================================================
+
+elif user_menu == "Country wise Analysis":
+
+    st.title("Country Wise Analysis")
+
+    countries = sorted(
+        df['region'].dropna().unique().tolist()
+    )
+
+    selected_country = st.selectbox(
+        "Select a Country",
+        countries
+    )
+
+    country_df = df[
+        df['region'] == selected_country
+    ]
+
+    # -----------------------------------------------
+    # COUNTRY MEDAL PROGRESSION
+    # -----------------------------------------------
+
+    st.subheader(
+        f"{selected_country} - Medal Progression"
+    )
+
+    medal_progression = helper.yearwise_medaltally(
+        df,
+        selected_country
+    )
+
+    fig = px.line(
+        medal_progression,
+        x='Year',
+        y='Medals',
+        markers=True,
+        title="Total Medals Won Over the Years"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # -----------------------------------------------
+    # MEDAL DISTRIBUTION
+    # -----------------------------------------------
+
+    st.subheader("Medal Distribution")
+
+    medal_distribution = helper.country_medal_distribution(
+        df,
+        selected_country
+    )
+
+    fig = px.pie(
+        medal_distribution,
+        names='Medal',
+        values='Count',
+        hole=0.4,
+        title="Gold, Silver and Bronze Distribution"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # -----------------------------------------------
+    # SPORTS PARTICIPATION
+    # -----------------------------------------------
+
+    st.subheader("Sports Participation")
+
+    sports_data = helper.country_sports_participation(
+        df,
+        selected_country
+    )
+
+    fig = px.bar(
+        sports_data.head(15),
+        x='Sport',
+        y='Athletes',
+        title="Athletes Participating in Different Sports"
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # -----------------------------------------------
+    # MOST SUCCESSFUL ATHLETES
+    # -----------------------------------------------
+
+    st.subheader("Most Successful Athletes")
+
+    successful_athletes = helper.Most_Successful(
+        country_df,
+        'Overall'
+    )
+
+    st.dataframe(
+        successful_athletes,
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+# =====================================================
+# 8. ATHLETE-WISE ANALYSIS
+# =====================================================
 
 elif user_menu == "Athlete wise Analysis":
 
     st.title("Athlete Wise Analysis")
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # AGE DISTRIBUTION
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Age Distribution of Athletes")
 
-    athlete_df = df.drop_duplicates(
-        subset=["Name", "ID"]
-    )
+    age_df = helper.athlete_age_distribution(df)
 
     fig = px.histogram(
-        athlete_df,
-        x="Age",
+        age_df,
+        x='Age',
         nbins=30,
-        title="Age Distribution"
+        title="Age Distribution of Athletes"
     )
 
     st.plotly_chart(
@@ -452,23 +449,21 @@ elif user_menu == "Athlete wise Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # HEIGHT VS WEIGHT
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Height vs Weight Analysis")
 
-    filtered_df = df.dropna(
-        subset=["Height", "Weight", "Sex"]
-    )
+    height_weight_df = helper.height_weight_data(df)
 
     fig = px.scatter(
-        filtered_df,
-        x="Height",
-        y="Weight",
-        color="Sex",
-        title="Height vs Weight of Athletes",
-        opacity=0.5
+        height_weight_df,
+        x='Height',
+        y='Weight',
+        color='Sex',
+        opacity=0.5,
+        title="Height vs Weight of Athletes"
     )
 
     st.plotly_chart(
@@ -478,21 +473,22 @@ elif user_menu == "Athlete wise Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # GENDER DISTRIBUTION
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Gender Distribution")
 
-    gender_df = df["Sex"].value_counts().reset_index()
-    gender_df.columns = ["Gender", "Count"]
+    gender_df = df['Sex'].value_counts().reset_index()
+
+    gender_df.columns = ['Gender', 'Count']
 
     fig = px.pie(
         gender_df,
-        names="Gender",
-        values="Count",
-        title="Male vs Female Participation",
-        hole=0.4
+        names='Gender',
+        values='Count',
+        hole=0.4,
+        title="Male vs Female Participation"
     )
 
     st.plotly_chart(
@@ -502,37 +498,43 @@ elif user_menu == "Athlete wise Analysis":
 
     st.divider()
 
-    # ----------------------------------------------
+    # -----------------------------------------------
     # MEDAL DISTRIBUTION BY GENDER
-    # ----------------------------------------------
+    # -----------------------------------------------
 
     st.subheader("Medal Distribution by Gender")
 
-    gender_medals = df.dropna(
-        subset=["Medal"]
-    )
-
-    gender_medals = gender_medals.drop_duplicates(
-        subset=[
-            "Team", "NOC", "Games", "Year",
-            "Season", "City", "Sport", "Event", "Medal"
-        ]
-    )
-
-    gender_medals = gender_medals.groupby(
-        ["Sex", "Medal"]
-    ).size().reset_index(name="Count")
+    gender_medals = helper.gender_medal_distribution(df)
 
     fig = px.bar(
         gender_medals,
-        x="Sex",
-        y="Count",
-        color="Medal",
-        barmode="group",
+        x='Sex',
+        y='Count',
+        color='Medal',
+        barmode='group',
         title="Medals Won by Gender"
     )
 
     st.plotly_chart(
         fig,
         use_container_width=True
+    )
+
+    st.divider()
+
+    # -----------------------------------------------
+    # TOP ATHLETES
+    # -----------------------------------------------
+
+    st.subheader("Top 15 Athletes")
+
+    top_athletes = helper.Most_Successful(
+        df,
+        'Overall'
+    )
+
+    st.dataframe(
+        top_athletes,
+        use_container_width=True,
+        hide_index=True
     )
