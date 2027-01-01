@@ -7,12 +7,14 @@ Users can explore medal tallies by year and country, examine participation trend
 ## ✨ Features
 
 ### 1. Medal Tally
+
 - View the overall medal tally.
 - Filter medal results by Olympic year and country.
 - View Gold, Silver, Bronze, and total medal counts.
 - Explore a country's medal performance across Olympic editions.
 
 ### 2. Overall Analysis
+
 - Summary statistics for Olympic editions, host cities, sports, events, nations, and athletes.
 - Participating nations over time.
 - Number of events over time.
@@ -21,6 +23,7 @@ Users can explore medal tallies by year and country, examine participation trend
 - Top 15 successful athletes, with an option to filter by sport.
 
 ### 3. Country-wise Analysis
+
 - Select a country to explore its Olympic performance.
 - View its medal progression over the years.
 - View its Gold, Silver, and Bronze distribution.
@@ -28,6 +31,7 @@ Users can explore medal tallies by year and country, examine participation trend
 - View its most successful athletes.
 
 ### 4. Athlete-wise Analysis
+
 - Athlete age distribution.
 - Height-versus-weight analysis.
 - Male and female participation distribution.
@@ -125,7 +129,7 @@ Olympics_Analysis/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/ShamsadAlam/Machine_Learning-Projects.git
 cd Olympics_Analysis
 ```
 
@@ -140,11 +144,13 @@ python -m venv venv
 Activate it:
 
 **Windows**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **macOS / Linux**
+
 ```bash
 source venv/bin/activate
 ```
@@ -201,11 +207,11 @@ pip install -r requirements.txt
 
 The project is organized into three main Python files:
 
-| File | Responsibility |
-|---|---|
-| `preprocessor.py` | Loads the CSV files, merges NOC region information, removes duplicate rows, and creates medal indicator columns. |
-| `helper.py` | Contains reusable functions for medal tallies, filtering, year-wise trends, country analysis, and athlete analysis. |
-| `app.py` | Builds the Streamlit interface, handles user selections, and displays tables and visualizations. |
+| File              | Responsibility                                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `preprocessor.py` | Loads the CSV files, merges NOC region information, removes duplicate rows, and creates medal indicator columns.    |
+| `helper.py`       | Contains reusable functions for medal tallies, filtering, year-wise trends, country analysis, and athlete analysis. |
+| `app.py`          | Builds the Streamlit interface, handles user selections, and displays tables and visualizations.                    |
 
 ## 📝 Notes
 
