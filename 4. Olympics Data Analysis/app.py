@@ -1,6 +1,8 @@
 import streamlit as st
 import preprocessor, helper
 import plotly.express as px
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 df = preprocessor.preprocess()
 
@@ -78,5 +80,20 @@ if user_menu == 'Overall Analysis':
     st.title("Athletes over the years")
     st.plotly_chart(fig)
 
+    st.title("No. of Events over time (Every Sport)")
+    fig, ax = plt.subplots(figsize=(20,20))
+    x = df.drop_duplicates(['Year', 'Event','Sport', 'Season'])
+    plt.xticks(rotation='vertical')
+    ax = sns.heatmap(x.pivot_table(index='Sport', columns='Year', values='Event', aggfunc='count').fillna(0).astype('int'), annot=True)  
+    st.pyplot(fig)
+
+    st.title("Most Successful Athletes")
+    sport_list = df['Sport'].unique().tolist()
+    sport_list.sort()
+    sport_list.insert(0, 'Overall')
+
+    selected_sport = st.selectbox("Select a Sport", sport_list)
+    x = helper.Most_Successful(df, selected_sport)
+    st.table(x)
 
     

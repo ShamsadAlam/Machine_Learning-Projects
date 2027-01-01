@@ -53,3 +53,23 @@ def data_over_time(df, column):
     nations_over_time.rename(columns={'Year': 'Edition', 'count': column}, inplace=True)
     nations_over_time = nations_over_time.sort_values('Edition')
     return nations_over_time
+
+def Most_Successful(df, sport):
+    temp_df = df.dropna(subset=['Medal'])
+
+    if sport != 'Overall':
+        temp_df = temp_df[temp_df['Sport'] == sport]
+
+    # Group, sum, and get top 15
+    top_athletes = temp_df.groupby('Name')[['Gold', 'Silver', 'Bronze']].sum().sort_values('Gold', ascending=False).reset_index().head(15)
+
+    # Merge back with df to get both Sport and region columns
+    x = top_athletes.merge(df, on='Name', how='left')[['Name', 'Gold_x', 'Silver_x', 'Bronze_x', 'Sport', 'region']].drop_duplicates('Name')
+    x.rename(columns={'Gold_x': 'Gold', 'Silver_x': 'Silver', 'Bronze_x': 'Bronze'}, inplace=True)
+
+    # Add total medals column
+    x['total'] = x['Gold'] + x['Silver'] + x['Bronze']
+
+    # Reorder columns: 1. Name, 2. region, 3. Sport, 4. Gold, 5. Silver, 6. Bronze, 7. total
+    x = x[['Name', 'region', 'Sport', 'Gold', 'Silver', 'Bronze', 'total']]
+    return x
