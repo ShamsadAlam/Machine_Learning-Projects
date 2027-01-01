@@ -73,3 +73,10 @@ def Most_Successful(df, sport):
     # Reorder columns: 1. Name, 2. region, 3. Sport, 4. Gold, 5. Silver, 6. Bronze, 7. total
     x = x[['Name', 'region', 'Sport', 'Gold', 'Silver', 'Bronze', 'total']]
     return x
+
+def yearwise_medaltally(df, country):
+    temp_df = df.dropna(subset=['Medal'])
+    temp_df.drop_duplicates(subset=['Team', 'NOC', 'Games', 'Year', 'City', 'Sport', 'Event', 'Medal'], inplace=True) 
+    new_df = temp_df[temp_df['region'] == country]
+    final_df = new_df.groupby('Year').count()['Medal'].reset_index()
+    return final_df
