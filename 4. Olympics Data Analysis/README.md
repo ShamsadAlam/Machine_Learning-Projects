@@ -42,47 +42,47 @@ Users can explore medal tallies by year and country, examine participation trend
 
 ### Project folder structure
 
-![Project folder structure](images/folder_structure.png)
+![Project folder structure](Images/folder_structure.png)
 
 ### Medal tally
 
-![Medal tally dashboard](images/image1.png)
+![Medal tally dashboard](Images/image1.png)
 
 ### Overall analysis
 
-![Overall analysis dashboard](images/image2.png)
+![Overall analysis dashboard](Images/image2.png)
 
 ### Events and athlete trends
 
-![Events and athlete trends](images/image3.png)
+![Events and athlete trends](Images/image3.png)
 
 ### Events heatmap
 
-![Events heatmap](images/image4.png)
+![Events heatmap](Images/image4.png)
 
 ### Country-wise medal progression
 
-![Country-wise analysis](images/image5.png)
+![Country-wise analysis](Images/image5.png)
 
 ### Country medal distribution
 
-![Country medal distribution](images/image6.png)
+![Country medal distribution](Images/image6.png)
 
 ### Sports participation
 
-![Sports participation](images/image7.png)
+![Sports participation](Images/image7.png)
 
 ### Medal distribution by gender
 
-![Medal distribution by gender](images/image8.png)
+![Medal distribution by gender](Images/image8.png)
 
 ### Athlete age distribution
 
-![Athlete age distribution](images/image9.png)
+![Athlete age distribution](Images/image9.png)
 
 ### Height versus weight
 
-![Height versus weight analysis](images/image10.png)
+![Height versus weight analysis](Images/image10.png)
 
 ## 🧰 Tech Stack
 
@@ -105,7 +105,7 @@ Olympics_Analysis/
 ├── athlete_events.csv      # Olympic athlete/event dataset
 ├── noc_regions.csv         # NOC-to-country/region mapping dataset
 │
-├── images/
+├── Images/
 │   ├── folder_structure.png
 │   ├── image1.png
 │   ├── image2.png
@@ -122,7 +122,7 @@ Olympics_Analysis/
 └── README.md               # Project documentation
 ```
 
-> Keep the two CSV files in the project root directory, alongside `app.py`, `helper.py`, and `preprocessor.py`. The screenshot images should remain inside the `images/` directory so that the README image links work on GitHub.
+> Keep the two CSV files in the project root directory, alongside `app.py`, `helper.py`, and `preprocessor.py`. The screenshot Images should remain inside the `Images/` directory so that the README image links work on GitHub.
 
 ## ⚙️ Installation and Setup
 
